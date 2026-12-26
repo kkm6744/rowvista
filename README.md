@@ -21,6 +21,8 @@ Your supplier sends a new export every morning. The lines are shuffled, lot numb
 
 RowVista matches rows by one or more columns. Compare two files once, or keep a local SQLite history for the next question. The interactive report is a single HTML file that works offline.
 
+**[How a CSV gained 18 rows and lost 13 records](https://kkm6744.github.io/rowvista/csv-diff/)** · Inspect the changes in your browser or download both example files and reproduce the result.
+
 ## Try it in a minute
 
 Download [rowvista.pyz](https://github.com/kkm6744/rowvista/releases/latest/download/rowvista.pyz) and run it with Python 3.10+ including SQLite. On Windows, use `py -3` in place of `python3`.

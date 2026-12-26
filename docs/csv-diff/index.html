@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The CSV grew by 18 rows. Which 13 disappeared? | RowVista</title>
+<meta name="description" content="Compare two daily inventory exports by site and lot. Reproduce a CSV diff on your own machine with two sample files and a 12-day interactive report.">
+<link rel="canonical" href="https://kkm6744.github.io/rowvista/csv-diff/">
+<link rel="alternate" hreflang="zh-CN" href="https://kkm6744.github.io/rowvista/csv-diff/zh.html">
+<link rel="alternate" hreflang="en" href="https://kkm6744.github.io/rowvista/csv-diff/">
+<meta property="og:title" content="The CSV grew by 18 rows. Which 13 disappeared?">
+<meta property="og:description" content="Compare two daily inventory exports by site and lot. Reproduce a CSV diff on your own machine with two sample files and a 12-day interactive report.">
+<meta property="og:url" content="https://kkm6744.github.io/rowvista/csv-diff/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kkm6744.github.io/rowvista/csv-diff/preview-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../?lang=en"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+    <path fill="#4654e7" d="M0 9 18 0 36 9 18 18Z"/>
+    <path fill="#7286ff" d="M0 18 5 15 18 22 31 15 36 18 18 27Z"/>
+    <path fill="#2939c8" d="M0 27 5 24 18 31 31 24 36 27 18 36Z"/>
+  </svg>RowVista</a>
+  <nav><a href="zh.html" hreflang="zh-CN">中文</a><a href="https://github.com/kkm6744/rowvista">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="intro">
+<div class="hero">
+ <div class="story">
+  <div class="kicker">Field notes &nbsp; / &nbsp; CSV comparison</div>
+  <h1>18 more rows.<br><em>13 went missing.</em></h1>
+  <p>A nursery inventory grew from 1,280 to 1,298 rows overnight. Match the two files by site and lot, and you’ll find 31 new lots and 13 that disappeared.</p>
+  <div class="buttons">
+   <a href="../?lang=en">Explore all 12 days →</a>
+   <a href="sample.zip" download>Sample files ↓</a>
+  </div>
+ </div>
+ <figure>
+  <figcaption><b>Nursery inventory</b><span>May 11 → May 12</span></figcaption>
+  <div class="tabs" role="group" aria-label="Choose a change type">
+    <input type="radio" name="kind" id="added"><label for="added">Added<strong>+31</strong></label>
+    <input type="radio" name="kind" id="removed" checked><label for="removed">Removed<strong>−13</strong></label>
+    <input type="radio" name="kind" id="changed"><label for="changed">Changed<strong>110</strong></label>
+    <div class="view inserts"><table>
+  <thead><tr><th>Site · Lot</th><th>Field</th><th>May 11</th><th>May 12</th></tr></thead>
+  <tbody><tr><td>East · P-1320</td><td>stock</td><td>—</td><td>179</td></tr><tr><td>East · P-1321</td><td>stock</td><td>—</td><td>149</td></tr><tr><td>East · P-1322</td><td>stock</td><td>—</td><td>138</td></tr></tbody>
+  </table></div>
+    <div class="view losses"><table>
+  <thead><tr><th>Site · Lot</th><th>Field</th><th>May 11</th><th>May 12</th></tr></thead>
+  <tbody><tr><td>East · P-1000</td><td>stock</td><td>5</td><td>—</td></tr><tr><td>East · P-1001</td><td>stock</td><td>181</td><td>—</td></tr><tr><td>East · P-1002</td><td>stock</td><td>173</td><td>—</td></tr></tbody>
+  </table></div>
+    <div class="view edits"><table>
+  <thead><tr><th>Site · Lot</th><th>Field</th><th>May 11</th><th>May 12</th></tr></thead>
+  <tbody><tr><td>East · P-1004</td><td>stock</td><td>136</td><td>157</td></tr><tr><td>East · P-1029</td><td>stock</td><td>36</td><td>57</td></tr><tr><td>East · P-1031</td><td>price</td><td>4.02</td><td>5.27</td></tr></tbody>
+  </table></div>
+  </div>
+  <p>Select a count to see three examples. All data is synthetic.</p>
+ </figure>
+</div>
+</section>
+<article>
+<h2>A lot number alone is ambiguous</h2>
+<p>On May 11, lot <code>P-1000</code> appears four times. East held 5 ferns and North held 62 anemones. Matching by lot alone could pair unrelated plants. Matching by <code>site + lot</code> gives each record one identity, even when rows move.</p>
+<p>Try the Changed tab above. Stock for <code>East · P-1004</code> rose from 136 to 157. The new file also introduced a <code>grade</code> column. RowVista records a single schema addition separately from the 110 edited rows.</p>
+<h2>Run the comparison locally</h2>
+<p>Unzip the <a href="sample.zip" download>two CSV exports and their rules</a>. Save <a href="https://github.com/kkm6744/rowvista/releases/download/v0.1.0/rowvista.pyz">rowvista.pyz</a> in the same folder. Run this command with Python 3.10+ and SQLite. On Windows, replace <code>python3</code> with <code>py -3</code>.</p>
+<pre><code>python3 rowvista.pyz diff before.csv after.csv --policy rules.json --html review.html</code></pre>
+<p>Open <code>review.html</code>. The command exits with code 1 because 13 removals exceed the limit of 8, 110 edits exceed 100 and the schema changed. The report still saves. Code 2 indicates a problem with the input or the run.</p>
+<p>For your own files, the optional Tk desktop picker opens with the command below. Choose the key and mask any sensitive columns before including samples. History databases contain original values in plaintext.</p>
+<pre><code>python3 rowvista.pyz desktop --lang en</code></pre>
+<div class="buttons"><a href="https://github.com/kkm6744/rowvista">View RowVista on GitHub ↗</a>
+<a href="https://github.com/kkm6744/rowvista/blob/v0.1.0/README.md">Read the guide</a></div>
+</article></main>
+<footer><span>RowVista · MIT · v0.1.0</span><a href="../?lang=en">Open the interactive report →</a></footer>
+</body>
+</html>

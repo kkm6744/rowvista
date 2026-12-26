@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>CSV 多了 18 行，哪 13 条旧记录消失了？ | RowVista</title>
+<meta name="description" content="用两份模拟库存表，按地点和批次核对增删改。打开 12 天中文交互报告，或下载示例，在本机复现这次 CSV 比较。">
+<link rel="canonical" href="https://kkm6744.github.io/rowvista/csv-diff/zh.html">
+<link rel="alternate" hreflang="zh-CN" href="https://kkm6744.github.io/rowvista/csv-diff/zh.html">
+<link rel="alternate" hreflang="en" href="https://kkm6744.github.io/rowvista/csv-diff/">
+<meta property="og:title" content="CSV 多了 18 行，哪 13 条旧记录消失了？">
+<meta property="og:description" content="用两份模拟库存表，按地点和批次核对增删改。打开 12 天中文交互报告，或下载示例，在本机复现这次 CSV 比较。">
+<meta property="og:url" content="https://kkm6744.github.io/rowvista/csv-diff/zh.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kkm6744.github.io/rowvista/csv-diff/preview-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../?lang=zh"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+    <path fill="#4654e7" d="M0 9 18 0 36 9 18 18Z"/>
+    <path fill="#7286ff" d="M0 18 5 15 18 22 31 15 36 18 18 27Z"/>
+    <path fill="#2939c8" d="M0 27 5 24 18 31 31 24 36 27 18 36Z"/>
+  </svg>RowVista</a>
+  <nav><a href="./" hreflang="en">English</a><a href="https://github.com/kkm6744/rowvista">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="intro">
+<div class="hero">
+ <div class="story">
+  <div class="kicker">表格实战 &nbsp; / &nbsp; CSV 数据核对</div>
+  <h1>表里多了 18 行。<br><em>却少了 13 条记录。</em></h1>
+  <p>昨天导出的苗圃库存有 1,280 行，今天有 1,298 行。把两张表按地点和批次对齐，才发现今天新增了 31 条记录，还有 13 条旧记录不见了。</p>
+  <div class="buttons">
+   <a href="../?lang=zh">查看 12 天报告 →</a>
+   <a href="sample.zip" download>下载样本 ↓</a>
+  </div>
+ </div>
+ <figure>
+  <figcaption><b>苗圃库存</b><span>5 月 11 日 → 5 月 12 日</span></figcaption>
+  <div class="tabs" role="group" aria-label="选择变动类型">
+    <input type="radio" name="kind" id="added"><label for="added">新增<strong>+31</strong></label>
+    <input type="radio" name="kind" id="removed" checked><label for="removed">删除<strong>−13</strong></label>
+    <input type="radio" name="kind" id="changed"><label for="changed">修改<strong>110</strong></label>
+    <div class="view inserts"><table>
+  <thead><tr><th>地点 · 批次</th><th>字段</th><th>5 月 11 日</th><th>5 月 12 日</th></tr></thead>
+  <tbody><tr><td>East · P-1320</td><td>stock</td><td>—</td><td>179</td></tr><tr><td>East · P-1321</td><td>stock</td><td>—</td><td>149</td></tr><tr><td>East · P-1322</td><td>stock</td><td>—</td><td>138</td></tr></tbody>
+  </table></div>
+    <div class="view losses"><table>
+  <thead><tr><th>地点 · 批次</th><th>字段</th><th>5 月 11 日</th><th>5 月 12 日</th></tr></thead>
+  <tbody><tr><td>East · P-1000</td><td>stock</td><td>5</td><td>—</td></tr><tr><td>East · P-1001</td><td>stock</td><td>181</td><td>—</td></tr><tr><td>East · P-1002</td><td>stock</td><td>173</td><td>—</td></tr></tbody>
+  </table></div>
+    <div class="view edits"><table>
+  <thead><tr><th>地点 · 批次</th><th>字段</th><th>5 月 11 日</th><th>5 月 12 日</th></tr></thead>
+  <tbody><tr><td>East · P-1004</td><td>stock</td><td>136</td><td>157</td></tr><tr><td>East · P-1029</td><td>stock</td><td>36</td><td>57</td></tr><tr><td>East · P-1031</td><td>price</td><td>4.02</td><td>5.27</td></tr></tbody>
+  </table></div>
+  </div>
+  <p>点上方数字查看每类的三个例子。全部为模拟数据。</p>
+ </figure>
+</div>
+</section>
+<article>
+<h2>为什么只看批次号会对错行？</h2>
+<p>在 5 月 11 日的表里，<code>P-1000</code> 出现了四次。东区有 5 株蕨类，北区有 62 株银莲花。只按批次号匹配，可能会把两种植物放在一起比较。把 <code>site</code> 和 <code>lot</code> 合起来当主键后，即使行序变了，也能找回同一条记录。</p>
+<p>点上面的“修改”试试。<code>East · P-1004</code> 的库存从 136 变成 157。新表还增加了 <code>grade</code> 列。RowVista 把新增列单独记作一次结构变化，另外统计出 110 行内容修改。</p>
+<h2>在本机复现这次核对</h2>
+<p>解压<a href="sample.zip" download>样本包</a>，里面有两份 CSV 和一个规则文件。把 <a href="https://github.com/kkm6744/rowvista/releases/download/v0.1.0/rowvista.pyz">rowvista.pyz</a> 放在同一文件夹，用带 SQLite 的 Python 3.10 或更高版本运行下方命令。Windows 下把 <code>python3</code> 换成 <code>py -3</code>。</p>
+<pre><code>python3 rowvista.pyz diff before.csv after.csv --policy rules.json --html review.html</code></pre>
+<p>打开生成的 <code>review.html</code>。命令会返回 1，因为删除 13 行超过上限 8，修改 110 行超过上限 100，表头也发生了变化。报告依然会保存。返回 2 才表示输入或运行出错。</p>
+<p>要比较自己的表格，可以用下方命令打开桌面窗口，需要安装 Tk。选择主键后，先勾选要脱敏的列，再决定是否包含样本值。历史库会保存明文原值，请妥善保管。</p>
+<pre><code>python3 rowvista.pyz desktop --lang zh</code></pre>
+<div class="buttons"><a href="https://github.com/kkm6744/rowvista">在 GitHub 查看 RowVista ↗</a>
+<a href="https://github.com/kkm6744/rowvista/blob/v0.1.0/README.zh-CN.md">阅读中文指南</a></div>
+</article></main>
+<footer><span>RowVista · MIT · v0.1.0</span><a href="../?lang=zh">打开交互报告 →</a></footer>
+</body>
+</html>

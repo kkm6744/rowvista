@@ -1,0 +1,100 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #17223d;
+  --blue: #414fd5;
+  --line: #e0e5ef;
+  --grey: #50617b;
+  font: 17px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+body, h1, h2, p, figure { margin: 0 }
+a { color: var(--blue); text-underline-offset: 3px }
+a:hover { color: #172889 }
+a:focus-visible, input:focus-visible + label, summary:focus-visible {
+  outline: 3px solid #6574ff;
+  outline-offset: 4px;
+}
+header, .hero {
+  width: min(1120px, 90%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { height: 76px; font-size: 15px; font-weight: 600 }
+header a, .hero a, .buttons a { text-decoration: none }
+.brand { display: flex; align-items: center; color: var(--ink); font-size: 24px; font-weight: 720; letter-spacing: -1px; gap: 10px }
+nav { display: flex; gap: 26px }
+nav a { color: #364466 }
+.intro {
+  border-block: 1px solid var(--line);
+  background: radial-gradient(ellipse at 88% 100%, #e2e9ff 0%, transparent 62%), #f6f8ff;
+}
+.hero { padding-block: 65px 73px; gap: 5%; min-height: 550px }
+.story { flex: 1 1 48% }
+.kicker { font-weight: 650; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--blue); margin-bottom: 19px }
+h1 { font-size: clamp(36px, 4.55vw, 58px); font-weight: 730; line-height: 1.09; letter-spacing: -.052em; text-wrap: balance }
+:lang(zh) h1 { letter-spacing: -.04em; line-height: 1.26; font-size: clamp(32px, 4.1vw, 54px) }
+em { color: var(--blue); font-style: normal }
+.story p { margin: 20px 0 26px; color: var(--grey); max-width: 480px; text-wrap: pretty }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap }
+.buttons a { padding: 11px 17px; border: 1px solid #d2daeb; background: #fff; border-radius: 9px; font-size: 14px; font-weight: 620 }
+.buttons a:first-child { background: var(--blue); color: white; border-color: var(--blue) }
+.buttons a:hover { box-shadow: 0 3px 10px #28387925 }
+figure { width: 48%; padding: 25px; background: #fff; border: 1px solid #dce3f4; border-radius: 18px; box-shadow: 0 15px 34px #344b9e10 }
+figcaption, footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px }
+figcaption { font-size: 14px; margin-bottom: 17px }
+figcaption span { color: var(--grey); font-size: 13px }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px }
+input { position: absolute; opacity: 0; width: 1px; height: 1px }
+label { padding: 9px 12px; border-radius: 10px; border: 1px solid transparent; color: var(--fg); background: var(--bg); cursor: pointer; font-size: 13px; font-weight: 600 }
+label strong { display: block; font-weight: 670; font-size: 27px; letter-spacing: -1px; line-height: 1.35 }
+label:hover, input:checked + label { border-color: var(--fg) }
+input:checked + label { box-shadow: inset 0 0 0 1px var(--fg) }
+[for="added"] { --fg: #087455; --bg: #e8f8f1 }
+[for="removed"] { --fg: #b73351; --bg: #fff0f3 }
+[for="changed"] { --fg: #384dcc; --bg: #ecf0ff }
+.view { display: none; grid-column: 1 / -1; margin-top: 9px }
+#added:checked ~ .inserts, #removed:checked ~ .losses, #changed:checked ~ .edits { display: block }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
+th, td { height: 39px; border-bottom: 1px solid #edf0f7; font-weight: 520; padding: 0 3px }
+th { font-size: 12px; height: 32px; color: var(--grey); font-weight: 590 }
+td:nth-last-child(-n+2) { font-family: ui-monospace, monospace }
+td:last-child, th:last-child { text-align: right }
+.losses td:nth-last-child(2) { color: #b73351 }
+.inserts td:last-child, .edits td:last-child { color: #087455 }
+figure p { color: #5b6982; font-size: 12px; margin-top: 15px }
+article, footer { width: min(742px, 90%); margin: auto }
+article { padding-block: 56px 66px }
+h2 { margin-bottom: 12px; font-size: 27px; line-height: 1.35; letter-spacing: -.026em }
+article p { color: #374763; margin-bottom: 20px }
+article h2:not(:first-child) { margin-top: 44px }
+code { font: .92em/1.6 ui-monospace, monospace; background: #eff2fa; padding: 2px 4px; border-radius: 4px }
+pre { background: var(--ink); border-radius: 12px; color: #eef0ff; font-size: 15px; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere }
+pre code { padding: 0; background: none }
+footer { border-top: 1px solid var(--line); font-size: 14px; padding: 26px 0 42px; color: var(--grey) }
+@media(max-width:900px) {
+  .hero { flex-direction: column; padding-block: 40px; align-items: stretch; gap: 34px }
+  figure { width: auto }
+  .hero, header, article, footer { max-width: 620px }
+  .story p { max-width: none }
+  h1 { font-size: clamp(35px, 7.2vw, 50px) }
+  :lang(zh) h1 { font-size: clamp(30px, 7vw, 46px) }
+}
+@media(max-width:520px) {
+  :root { font-size: 16px }
+  header { height: 64px; font-size: 14px }
+  nav { gap: 14px }
+  .brand { font-size: 21px; gap: 7px }
+  .brand svg { width: 25px }
+  .buttons a { padding: 10px 12px; font-size: 13px }
+  figure { padding: 15px }
+  label { padding: 8px; font-size: 12px }
+  table { font-size: 12px }
+  th { font-size: 11px }
+  .tabs { gap: 5px }
+  .kicker { font-size: 11px }
+  article { padding-top: 36px }
+  h2 { font-size: 23px }
+}
