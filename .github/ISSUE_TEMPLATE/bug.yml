@@ -1,0 +1,26 @@
+name: Report a reproducible problem
+description: Use invented data only. Omit paths, keys, headers and screenshots from real files.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: RowVista, Python and OS versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Smallest synthetic example and commands
+      description: Replace all names and values. Never attach a history file, database, full report or real export.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+      description: Include exit status, sanitized error text and counts.
+    validations:
+      required: true

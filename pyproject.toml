@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rowvista"
+version = "0.1.0"
+description = "Local version history, change reports and CI checks for CSV and TSV data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "RowVista contributors"}]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/kkm6744/rowvista"
+Demo = "https://kkm6744.github.io/rowvista/"
+Issues = "https://github.com/kkm6744/rowvista/issues"
+
+[project.scripts]
+rowvista = "rowvista.cli:main"
+
+[tool.setuptools]
+packages = ["rowvista", "rowvista.web"]
+
+[tool.setuptools.package-data]
+"rowvista.web" = ["*.html", "*.css", "*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]

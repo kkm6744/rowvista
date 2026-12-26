@@ -1,0 +1,36 @@
+name: RowVista table review
+description: Compare two CSV or TSV files against a JSON policy and add aggregate counts to the job summary.
+branding:
+  icon: columns
+  color: blue
+inputs:
+  before:
+    description: Path to the baseline CSV or TSV
+    required: true
+  after:
+    description: Path to the candidate CSV or TSV
+    required: true
+  policy:
+    description: Path to a JSON file with a key and optional limits
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Compare tables
+      shell: bash
+      env:
+        RV_BEFORE: ${{ inputs.before }}
+        RV_AFTER: ${{ inputs.after }}
+        RV_POLICY: ${{ inputs.policy }}
+      run: |
+        set -eu
+        scratch=$(mktemp -d "$RUNNER_TEMP/rowvista.XXXXXXXX")
+        trap 'rm -f "$scratch/rowvista.pyz" "$scratch/counts.md" && rmdir "$scratch"' EXIT
+        python3 -I "$GITHUB_ACTION_PATH/tools/build.py" "$scratch/rowvista.pyz"
+        result=0
+        python3 -I "$scratch/rowvista.pyz" diff --policy="$RV_POLICY" --limit 0 \
+          --markdown "$scratch/counts.md" -- "$RV_BEFORE" "$RV_AFTER" || result=$?
+        if [[ -f "$scratch/counts.md" ]]; then
+          cat "$scratch/counts.md" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$result"

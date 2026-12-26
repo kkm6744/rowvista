@@ -1,0 +1,7 @@
+{
+  "key": ["site", "lot"],
+  "ignore": ["counted"],
+  "mask": ["bin"],
+  "tolerance": {"price": "0.05"},
+  "max": {"added": 5, "removed": 1, "changed": 2, "schema": 0}
+}

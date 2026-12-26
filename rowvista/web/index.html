@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RowVista · Change review</title>
+<meta name="description" content="Review CSV and TSV history by key, compare snapshots and inspect changes in a self-contained offline report.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%234755ed' d='M0 9 18 0 36 9 18 18ZM0 18 5 15 18 22 31 15 36 18 18 27ZM0 27 5 24 18 31 31 24 36 27 18 36Z'/%3E%3C/svg%3E">
+<style>{{STYLE}}</style>
+</head>
+<body data-mode="{{MODE}}">
+<header><nav class="wrap">
+  <a class="brand" href="https://github.com/kkm6744/rowvista" rel="noreferrer" target="_blank">
+    <svg width="31" height="33" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="#4654e7" d="M0 9 18 0 36 9 18 18Z"/>
+      <path fill="#7286ff" d="M0 18 5 15 18 22 31 15 36 18 18 27Z"/>
+      <path fill="#2939c8" d="M0 27 5 24 18 31 31 24 36 27 18 36Z"/>
+    </svg>RowVista</a>
+  <span id="source"></span>
+  <div class="actions">
+    <button id="open" class="quiet"></button><input type="file" id="file" hidden accept=".json,application/json">
+    <button id="lang" class="quiet"></button>
+    <a href="https://github.com/kkm6744/rowvista" class="quiet github" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58l-.01-2.23c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.30 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.8 5.62-5.48 5.92.43.38.82 1.11.82 2.24l-.02 3.27c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg>
+    </a>
+    <button class="primary" id="start"></button>
+  </div>
+</nav></header>
+<main class="wrap">
+  <div id="error" role="alert" hidden></div>
+  <section class="title"><div><h1 id="title"></h1><p id="description"></p></div><div id="range"></div></section>
+  <section id="trend" class="panel"></section>
+  <section id="metrics"></section>
+  <div class="layout">
+    <section id="review" class="panel">
+      <div class="toolbar"><h2 id="reviewTitle"></h2><button id="reset" class="chip"></button><label id="searchLabel"><span id="lens"></span><input id="search" type="search" maxlength="250"></label></div>
+      <div id="rows"></div><div id="pager"></div>
+    </section>
+    <aside>
+      <section class="panel" id="fields"></section>
+      <section class="panel" id="policy"></section>
+    </aside>
+  </div>
+  <footer><span id="privacy"></span><a href="https://github.com/kkm6744/rowvista#readme" target="_blank" rel="noreferrer">RowVista ↗</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialogHead"><h2 id="modalTitle"></h2><button class="quiet" id="close"></button></div><div id="content"></div></dialog>
+<script id="payload" type="application/json">{{DATA}}</script>
+<script>{{APP}}</script>
+</body></html>
