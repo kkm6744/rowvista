@@ -17,6 +17,14 @@ The suite checks the committed demo. After editing the report, regenerate the de
 
 For browser tests install `playwright-core@1.66.1` locally with npm and set `CHROME_BIN` to the browser executable if needed. Run `node tools/browser.cjs`. Keep report assets self-contained. Check both languages and mobile widths.
 
+## macOS checks
+
+Pushes to main and pull requests run the Python 3.13 checks on an Intel Mac.
+For a native Apple Silicon check, open **Actions → Verify → Run workflow**,
+select the same ref and enable **Run the macOS checks on Apple Silicon instead of Intel**.
+Both options run the same tests, package build, demo, audit and benchmark.
+The two runs use separate concurrency groups so one cannot cancel the other.
+
 ## Review expectations
 
 - Add a regression test and a negative case. For history changes, restore every affected version and exercise a failed transaction.
