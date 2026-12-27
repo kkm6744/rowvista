@@ -26,3 +26,5 @@ For arbitrary comparisons the reader materializes two revisions into scratch tab
 - Events are ordered by serialized key. A field value is a string, with `null` reserved for the absent side. Empty strings remain distinct. Masked samples cannot reconstruct original values.
 
 `rowvista/timeline-1` stores one shared `versions` array and a `reports` array of adjacent `rowvista/1` objects with empty per-pair `versions`. `rowvista/trace-1` stores a masked key, a mask list and ordered events with revision IDs. Changes to event meaning or required fields need a new format identifier and compatibility tests. Consumers should ignore unknown optional fields.
+
+The timeline viewer finds the first comparison where each count is greater than that comparison's configured maximum. The search covers the exported window only. It uses counts, so it works with `--limit 0` and existing `rowvista/timeline-1` reports. Regenerate an old HTML report or open its JSON in the updated viewer to use this navigation.

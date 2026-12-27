@@ -56,9 +56,9 @@
     r.range.length ? r.range.map(label).join("   →   ") : across() + "   →   " + after();
   const arrow = (name, id, title, off) =>
     `<button class="quiet" id="${id}" aria-label="${title}" ${off ? "disabled" : ""}>${icon(name)}</button>`;
-  function switchReview(i) {
+  function switchReview(i, metric = "") {
     index = i;
-    filter = "";
+    filter = metric;
     column = "";
     page = 0;
     $("search").value = "";
@@ -124,6 +124,57 @@
         btn.onclick = () => switchReview(Math.max(0, Number(btn.dataset.i) - 1));
       });
   }
+  // The same comparison can cross more than one limit. Visit it only once.
+  function drawBreaches() {
+    const panel = $("breaches");
+    panel.replaceChildren();
+    panel.hidden = !doc.series || !doc.reports.some((r) => Object.keys(r.policy.max).length);
+    if (panel.hidden) return;
+
+    const first = new Map();
+    const stops = [];
+    doc.reports.forEach((r, i) => {
+      const over = Object.keys(r.policy.max).filter((k) => r.counts[k] > r.policy.max[k]);
+      if (over.length) stops.push(i);
+      for (const k of over) if (!first.has(k)) first.set(k, i);
+    });
+    if (!stops.length) {
+      panel.textContent = t("No limits exceeded in this timeline.", "时间线内没有超限记录。");
+      return;
+    }
+
+    const previous = stops.filter((i) => i < index).at(-1);
+    const next = stops.find((i) => i > index);
+    panel.innerHTML = `<div class="line"><h2>${t("First over limit", "首次超限")}</h2>
+      <div class="controls">${arrow("left", "prevBreach", t("Previous breach", "上次超限"), previous === undefined)}
+      <span aria-live="polite">${t("Over limit", "超限")} ${stops.includes(index) ? stops.indexOf(index) + 1 + " / " : ""}${stops.length}</span>
+      ${arrow("right", "nextBreach", t("Next breach", "下次超限"), next === undefined)}</div></div>
+      <div class="firsts"></div>`;
+    for (const [key, i] of first) {
+      const r = doc.reports[i];
+      const button = document.createElement("button");
+      button.dataset.first = key;
+      button.innerHTML = `<b>${names()[key]}</b><span>v${r.range[0]} → v${r.range[1]}</span><span>${num(r.counts[key])} &gt; ${num(r.policy.max[key])}</span>`;
+      button.onclick = () => {
+        switchReview(i, key);
+        panel.querySelector(`[data-first="${key}"]`).focus({ preventScroll: true });
+      };
+      panel.querySelector(".firsts").append(button);
+    }
+    for (const [id, other, target, shortcut] of [
+      ["prevBreach", "nextBreach", previous, "["],
+      ["nextBreach", "prevBreach", next, "]"],
+    ]) {
+      const button = $(id);
+      button.title = button.getAttribute("aria-label") + " (" + shortcut + ")";
+      button.setAttribute("aria-keyshortcuts", shortcut);
+      button.onclick = () => {
+        switchReview(target);
+        ($(id).disabled ? $(other) : $(id)).focus({ preventScroll: true });
+      };
+    }
+  }
+
   function setFilter(type = "", field = "") {
     filter = type;
     column = field;
@@ -385,6 +436,7 @@
       t("This report runs locally. No data is uploaded.", "报告在本地运行，不上传数据。");
     drawRange();
     drawTrend();
+    drawBreaches();
     drawMetrics();
     drawFields();
     drawPolicy();
@@ -405,6 +457,20 @@ python3 rowvista.pyz demo nursery</pre>
   <a class="outlined" target="_blank" rel="noreferrer" href="${base}${t("#readme", "/blob/main/README.zh-CN.md")}">${t("Read the guide", "阅读中文指南")} ${icon("go")}</a>`,
     );
   }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "[" && e.key !== "]") return;
+    if (
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.isComposing ||
+      e.defaultPrevented ||
+      $("modal").open ||
+      e.target.closest("input,textarea,select,[contenteditable]")
+    )
+      return;
+    $(e.key === "[" ? "prevBreach" : "nextBreach")?.click();
+  });
   $("close").onclick = () => $("modal").close();
   $("start").onclick = start;
   $("open").onclick = () => $("file").click();

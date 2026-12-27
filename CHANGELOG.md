@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+The offline timeline now shows the first comparison over each limit, including the count and the limit. Select a metric to see that change, or use `[` and `]` to move between affected comparisons. This works with old JSON reports and with row samples turned off. File formats and CLI exit codes are unchanged.
+
 ## 0.1.0
 
 First public release.

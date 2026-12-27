@@ -39,7 +39,7 @@ No files handy? Generate a synthetic nursery inventory with 12 revisions, two ex
 python3 rowvista.pyz demo nursery
 ```
 
-Open `nursery/report.html`. Click the last point, choose **Removed**, then open `East · P-1000`. Switch to **Schema** to see the new `grade` column. [The online example](https://kkm6744.github.io/rowvista/?lang=en) contains the same invented data.
+Open `nursery/report.html` or [try the same sample online](https://kkm6744.github.io/rowvista/?lang=en). When did too many lots first go missing? Click **Removed** under **First over limit**. It takes you to May 4 → 5, when 20 lots disappeared and the limit was 8. Press `[` or `]` to step through comparisons over a limit. A day that crossed three limits gets one stop.
 
 ## Go from two exports to a history
 
@@ -81,7 +81,7 @@ Exit **0** means within configured limits. Without limits, differences are infor
 A composite GitHub Action is included for Linux runners with Python 3.10+ available as `python3`. Run it after checking out your repository. It adds counts to the job summary. Use a trusted baseline and policy for enforcement.
 
 ```yaml
-- uses: kkm6744/rowvista@v0.1.0
+- uses: kkm6744/rowvista@v0.2.0
   with:
     before: data/base.csv
     after: data/candidate.csv

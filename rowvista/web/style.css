@@ -453,6 +453,47 @@ select {
   position: relative;
   transition: border-color 0.12s;
 }
+#breaches {
+  margin-top: 14px;
+  padding: 10px 18px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#breaches h2 {
+  color: var(--ink);
+}
+#breaches .line {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#breaches .controls {
+  margin-left: auto;
+  gap: 5px;
+}
+.firsts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.firsts button {
+  flex: 1 1 216px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  min-height: 40px;
+}
+.firsts button:hover {
+  border-color: var(--accent);
+}
+.firsts b {
+  color: var(--accent);
+}
+.firsts button span:last-child {
+  color: #94500a;
+}
 #metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

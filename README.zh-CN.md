@@ -31,7 +31,7 @@ Windows 可用 `py -3 rowvista.pyz desktop --lang zh`。没有 Tk 的环境可�
 python3 rowvista.pyz demo nursery
 ```
 
-打开 `nursery/report.html`。点时间线上不同的日期，查看当天相对上期的变化。最后一天新增 31 行，删除 13 行，修改 110 行，并新增一列 `grade`。点击“列变动”可单独核对表头变化。
+打开 `nursery/report.html`，也可以[直接看这份样表](https://kkm6744.github.io/rowvista/?lang=zh)。哪一天的库存第一次删多了？点「首次超限」下的「删除」，就能看到 5 月 4 日到 5 日少了 20 条，规则只允许删 8 条。用左右两侧的箭头或键盘上的 `[` 和 `]` 跳到前后两次超限。同一天触发三项规则也只停一次。
 
 ![时间线与逐行核对](media/review.png)
 
