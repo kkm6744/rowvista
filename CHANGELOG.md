@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+Run `rowvista backup stock.rv --out archive.rv` to copy the whole history, including masked fields in their original form. The command verifies the copy before publishing and refuses to replace existing files. See the restore drill in the README. The history and report formats are unchanged.
+
 ## 0.2.0
 
 The offline timeline now shows the first comparison over each limit, including the count and the limit. Select a metric to see that change, or use `[` and `]` to move between affected comparisons. This works with old JSON reports and with row samples turned off. File formats and CLI exit codes are unchanged.

@@ -62,6 +62,19 @@ rowvista audit stock.rv
 rowvista restore stock.rv 1 --out recovered.tsv.gz
 ```
 
+### Test a backup without touching the working table
+
+After the two snapshots above, keep the entire history in a new file. A backup includes the original unmasked values in **every** revision. Keep it in a private folder on a local filesystem that supports hard links.
+
+```sh
+rowvista backup stock.rv --out archive.rv
+rowvista audit archive.rv
+rowvista restore archive.rv latest --out drill.csv
+rowvista diff examples/after.csv drill.csv --key site --key lot
+```
+
+Expect zero added, removed and changed rows. If you have only the single-file edition, replace `rowvista` with `python3 rowvista.pyz`. The backup captures the committed state when the read begins. Readers can continue. A writer may have to wait to commit while the copy is being made. The copy is audited after releasing the source and published only if its destination is still unused.
+
 | Question | Tool |
 | --- | --- |
 | Did the order change or did the values change? | `diff` disregards row and column order. Empty and duplicate keys stop the run. |

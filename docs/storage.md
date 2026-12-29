@@ -16,6 +16,10 @@ An append takes a SQLite write lock with `BEGIN IMMEDIATE`. It checks the expect
 
 For arbitrary comparisons the reader materializes two revisions into scratch tables. A timeline instead joins the birth and retirement indexes at each requested boundary. A single-key trace streams lifetimes in key and birth order. Audit checks SQLite integrity and references, keys, header membership, interval overlap and counter consistency. It cannot detect every possible modification of a valid cell or authenticate a database.
 
+## Portable copies
+
+`backup` uses SQLite online backup from a single read transaction. The destination uses rollback journaling, even when the source uses WAL. The source closes before the new copy is opened read-only for a full audit. The verified temporary file and destination are in the same directory. Publication uses an atomic hard link without replacement. Use a fresh basename with no SQLite sidecars. For a recovery drill, restore from the new file and compare the result to a known good input.
+
 ## Export v1
 
 `rowvista/1` contains `before` and `after` metadata, `counts`, `by_column`, `schema`, `policy`, `exceeded`, `events`, `sample_limit` and `truncated`. History comparisons add revision metadata in `versions` and selected IDs in `range`. File comparisons leave both arrays empty.

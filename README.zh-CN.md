@@ -56,6 +56,19 @@ python3 rowvista.pyz restore stock.rv 1 --out recovered.csv
 - [规则示例](examples/rules.json)忽略 `counted`，对 `bin` 脱敏，价格绝对变化不超过 0.05 时不计入改动。示例的核对结果为新增、删除、修改、无变化各 1 行。
 - 返回码 `0` 表示未超过规则上限，`1` 表示超限且报告已生成，`2` 表示输入或运行出错。未设置上限时，存在差异也会返回 `0`。
 
+## 备份整个历史，试一次恢复
+
+接着上面两次库存快照执行。备份包含所有版本的原始明文，请选用支持硬链接的本地文件系统，并放在只有自己能访问的目录。
+
+```sh
+python3 rowvista.pyz backup stock.rv --out archive.rv
+python3 rowvista.pyz audit archive.rv
+python3 rowvista.pyz restore archive.rv latest --out drill.csv
+python3 rowvista.pyz diff examples/after.csv drill.csv --key site --key lot
+```
+
+最后一步的新增、删除和修改应当都是 0。备份以读取开始时已经提交的版本为准。其他人可以继续读取，写入方在提交时可能需要等待复制结束。复制完成后先释放原库，再校验副本。即使有人在复制期间创建了同名文件，命令也会停止并保留对方的文件。
+
 ## 使用前请留意
 
 **历史文件保存原始明文。** 脱敏规则只在导出对应报告时生效。保管好历史库、报告和恢复文件。命令行默认每类显示 100 个样本，`--limit 0` 可以关闭行样本，表头与版本标签仍可见。`--events` 会另外导出全部有效行变化，不受样本上限影响。

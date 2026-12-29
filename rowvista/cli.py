@@ -15,7 +15,7 @@ from rowvista.files import Problem, new_outputs
 from rowvista.policy import Policy
 from rowvista.report import json_report, render, summary
 from rowvista.review import Files, Revisions, review
-from rowvista.store import History, connection, snapshot
+from rowvista.store import History, backup, connection, snapshot
 from rowvista.timeline import timeline
 
 
@@ -85,6 +85,11 @@ def parser() -> argparse.ArgumentParser:
     restore.add_argument("store", type=Path)
     restore.add_argument("revision")
     restore.add_argument("--out", required=True, type=Path)
+    copy = commands.add_parser(
+        "backup", help="copy all committed revisions to a NEW history and audit it"
+    )
+    copy.add_argument("store", type=Path)
+    copy.add_argument("--out", required=True, type=Path)
     audit = commands.add_parser(
         "audit", help="check database structure, key consistency and row lifetimes"
     )
@@ -153,6 +158,10 @@ def run(args) -> int:
 
         create_demo(args.directory)
         print("Demo ready. Open report.html in the new directory.")
+        return 0
+    if args.command == "backup":
+        revision, versions = backup(args.store, args.out)
+        print(f"Verified backup through v{revision} ({versions} stored row versions)")
         return 0
     if args.command == "snapshot":
         if len(args.label) > 120 or not args.label.isprintable():

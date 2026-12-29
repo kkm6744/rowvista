@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -304,6 +304,29 @@ class History:
             ):
                 raise Problem(f"incorrect counters in revision {i + 1}")
         return total
+
+
+def backup(store: Path, path: Path) -> tuple[int, int]:
+    """Copy a pinned committed revision, then audit without holding the source lock."""
+    suffixes = ("-journal", "-wal", "-shm")
+    if path.name.lower().endswith(suffixes):
+        raise Problem("choose a backup name that is not a SQLite sidecar")
+    with new_outputs({"backup": path}) as outputs:
+        pending = outputs["backup"]
+        with connection(store) as source, closing(sqlite3.connect(pending)) as target:
+            source.backup(target, pages=128)
+            # A WAL source must still yield a self-contained, single-file copy.
+            if target.execute("PRAGMA journal_mode=DELETE").fetchone()[0] != "delete":
+                raise Problem("could not finalize backup")
+        with connection(pending) as db:
+            history = History(db)
+            versions = history.audit()
+            revision = history.latest()
+        for suffix in suffixes:
+            sidecar = path.with_name(path.name + suffix)
+            if sidecar.exists() or sidecar.is_symlink():
+                raise Problem("backup destination has SQLite sidecars, choose a new name")
+    return revision, versions
 
 
 def snapshot(

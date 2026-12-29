@@ -4,7 +4,6 @@ The priority is trustworthy recovery and review of tabular data. Each item below
 
 ## Next minor release
 
-- **Portable history backups.** Create a consistent backup while a local writer exists. Verify the copy with audit and an independent restore. Never replace an existing path. Cover interrupted writes and out-of-space errors.
 - **Review large histories.** Benchmark adjacent comparisons on wide, sparsely edited tables. Record temporary disk usage, time and peak memory before changing indexes. Preserve v1 readability.
 
 ## Later candidates
